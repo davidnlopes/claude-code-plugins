@@ -1,0 +1,11 @@
+version: '3'
+
+includes:
+  lint: .taskfiles/lint.yml
+
+tasks:
+  check:manifests:
+    desc: Fail if marketplace.json, any plugin.json or any hooks.json does not parse
+    cmds:
+      - cmd: |
+          git ls-files -z -- '.claude-plugin/marketplace.json' '*/.claude-plugin/plugin.json' '*/hooks/hooks.json' | xargs -0 -n1 python3 -I -m json.tool > /dev/null

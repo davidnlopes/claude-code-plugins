@@ -1,0 +1,16 @@
+extends: default
+
+ignore: |
+  backend-dev/skills/supabase-postgres-best-practices/
+  ui-dev/skills/agent-browser/
+  ui-dev/skills/react-best-practices/
+  ui-dev/skills/shadcn/
+  ui-dev/skills/web-design-guidelines/
+
+rules:
+  comments:
+    min-spaces-from-content: 1
+  document-start: disable
+  line-length: disable
+  truthy:
+    check-keys: false
