@@ -4,6 +4,14 @@ includes:
   lint: .taskfiles/lint.yml
 
 tasks:
+  quality:gates:
+    desc: Run every deterministic gate in quality.md
+    deps:
+      - check:manifests
+      - lint:shell
+      - lint:yaml
+      - lint:actions
+
   check:manifests:
     desc: Fail if marketplace.json, any plugin.json or any hooks.json does not parse
     cmds:
