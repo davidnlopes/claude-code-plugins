@@ -21,6 +21,29 @@ Then install individual plugins:
 claude plugins install review-toolkit
 ```
 
+## Installation on Pi
+
+The root `package.json` makes this repository a [Pi package](https://pi.dev) that exposes every plugin's `skills/` directory:
+
+```bash
+pi install git:github.com/davidnlopes/claude-code-plugins
+```
+
+To load a single plugin, narrow the package in `~/.pi/agent/settings.json` (or run `pi config`):
+
+```json
+{
+  "packages": [
+    {
+      "source": "git:github.com/davidnlopes/claude-code-plugins",
+      "skills": ["wordsmith/**"]
+    }
+  ]
+}
+```
+
+Only skills are exposed. Commands, agents, hooks, MCP servers and the `status-line` plugin are Claude Code only.
+
 ## Available Plugins
 
 | Plugin | Description |
