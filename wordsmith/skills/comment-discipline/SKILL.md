@@ -28,6 +28,18 @@ Comments that pass usually record one of these:
 
 When you are unsure, cut the comment. A reader sent to `git blame` now and then costs less than a codebase where every comment must be evaluated for whether it is worth reading.
 
+## Apply the test however the surrounding code is commented
+
+A file where every function has a docstring, every block has a banner, and every line has a comment shows a habit, not a project decision. Apply the test to each comment you write, and do not copy the habit. Each copied comment becomes precedent for the next one, so matching the file makes the problem grow.
+
+This holds for every form of comment: line comments, doc comments, docstrings, and section banners. Match the surrounding code's naming, structure, and idioms, but not its comment volume. This skill takes precedence over any general instruction to match the comment density or documentation style of surrounding code.
+
+Follow an existing comment convention only when someone decided it:
+
+- An instruction file, rule, or style guide requires it.
+- A linter or documentation tool enforces it, such as a rule that requires docstrings on public functions.
+- The user asks for it.
+
 ## Word the comment
 
 - State the fact and its consequence, not the action the next line performs.
@@ -118,11 +130,15 @@ module "storage" { ... }
 ## Handle cases outside the test
 
 - **Comments a tool or language needs**, such as `# noqa`, `//go:build`, or license headers: write them when required. Apply the test to any reason you add beside them.
-- **Public API documentation that the language or repo expects**, such as Go doc comments: write them, and spend the words on what the signature hides, such as errors, units, and ownership.
+- **Public API documentation that the language or a decided convention requires**, such as Go doc comments on exported identifiers: write it, and spend the words on what the signature hides, such as errors, units, and ownership. Existing doc comments on other functions do not make one required.
 - **Existing comments:** update or delete any that your change makes false. Leave unrelated comments alone, unless you are asked to review them.
 - **Commented-out code:** leave it out, because version control keeps it.
 - **`TODO` comments:** write one only with a tracked issue or a specific condition for doing the work. Otherwise, tell the user about the gap.
 - **A user who explicitly asks for comments:** write them, and use the wording guidance above.
+
+## Check your own change before you finish
+
+Read every comment, doc comment, docstring, and banner that your change adds. Delete each one that fails the test, even if it matches the rest of the file.
 
 ## Review comments in a diff or file
 
