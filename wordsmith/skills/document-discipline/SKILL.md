@@ -7,7 +7,12 @@ description: Use before creating or changing documentation, including READMEs, `
 
 Default to leaving documentation as it is. Change a document only when your work makes it false, or when future work needs a lasting fact that the document is the right home for. Finishing a feature is not a reason to document it.
 
-Instruction files and the root README are stricter. For `AGENTS.md`, `CLAUDE.md`, and files they import, use `wordsmith:writing-effective-agents-md`. For rule files, use `wordsmith:writing-effective-rules`. For a repository's root `README.md`, use `wordsmith:writing-effective-readme`.
+Some documents are stricter:
+
+- **`AGENTS.md` and `CLAUDE.md`:** use `wordsmith:writing-effective-agents-md`.
+- **Foundation documents, the ones `AGENTS.md` or `CLAUDE.md` loads, such as `VISION.md`, `CONTRIBUTING.md`, and `QUALITY.md`:** they set the direction for every change, so never change one without the user's explicit approval. Watch for text in them that is stale or wrong, whether or not your work caused it, and propose the exact edit to the user instead of making it.
+- **Rule files:** use `wordsmith:writing-effective-rules`.
+- **A repository's root `README.md`:** use `wordsmith:writing-effective-readme`.
 
 ## Choose where the knowledge belongs
 
@@ -17,8 +22,7 @@ Ask: will someone need this after the PR merges and the work is finished? Then p
 | --- | --- |
 | Migration steps already run, one-time timings, verification results | PR description or issue |
 | Procedures nobody has tested | Issue, or nowhere |
-| Reasoning behind a change | Commit message or PR description |
-| A hidden constraint on one specific line | Code comment |
+| Reasoning behind a change, including a caveat, workaround, or constraint in the code | Commit message or PR description, never a code comment |
 | A fact found by reading the code or config, or by running a command | Nowhere |
 | A lasting fact about how the system works | Existing document |
 
@@ -40,9 +44,11 @@ If lasting knowledge has no home, finish the task without creating the file. The
 
 When the user asks you to document something without asking for a new file, look for an existing document to update first.
 
-## Integrate new facts into existing documents
+## Describe the present, not the past
 
-Find the section where the fact belongs and change that text. Replace what the new fact supersedes, so the document does not grow by default. A reader of the final document must not be able to tell the order in which facts were added.
+A document states what is true now. A reader of the final document must not be able to tell what changed or when. Git history and pull requests are the record of how the project got here.
+
+When something is added, changed, or removed, find the section it belongs to and rewrite that text. Replace what the change supersedes, so the document does not grow by default.
 
 Appended:
 
@@ -62,6 +68,25 @@ Integrated:
 ## Install
 
 `make flux-install-<env>` installs Calico first, because Flux needs pod networking.
+```
+
+When something stops existing, delete it from the document. Never keep it and mark it as removed, decommissioned, deprecated, or formerly something else.
+
+Marked:
+
+```md
+| Host | Address |
+| --- | --- |
+| mon-1 | 10.0.0.20 |
+| vpn-1 (decommissioned) | ~~10.0.0.21~~ |
+```
+
+Present:
+
+```md
+| Host | Address |
+| --- | --- |
+| mon-1 | 10.0.0.20 |
 ```
 
 If a fact has no natural place in the document, question whether it belongs there at all. Do not collect such facts in a closing note or a catch-all paragraph.
@@ -91,4 +116,6 @@ Before you finish, confirm each of these:
 - [ ] Every added line is still needed after the work is finished.
 - [ ] No added line restates a count, version, or list that the code holds, or goes false when someone adds a member.
 - [ ] Every added fact sits in the section where it belongs, and nothing it supersedes remains.
-- [ ] Every instruction file that your work made false is reported to the user with a proposed edit.
+- [ ] Nothing that was removed is still in a document, marked or not.
+- [ ] No foundation document changed without the user's explicit approval.
+- [ ] Every instruction file or foundation document found false is reported to the user with a proposed edit.
