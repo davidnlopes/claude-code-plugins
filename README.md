@@ -53,6 +53,7 @@ Only skills are exposed. Commands, agents, hooks, MCP servers and the `status-li
 | `backend-dev` | Backend development toolkit with database and API best practices |
 | `status-line` | Custom Claude Code status line showing context window usage, cost, and model |
 | `adr-template` | Record architecture decisions in a consistent ADR format |
+| `foundations` | Set up and evolve a project's `VISION.md` and `QUALITY.md` |
 
 ## Documentation
 

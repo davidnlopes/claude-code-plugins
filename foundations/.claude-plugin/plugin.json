@@ -1,0 +1,8 @@
+{
+    "name": "foundations",
+    "description": "Set up and evolve the two documents that govern every change to a project: VISION.md, which says what changes it accepts, and QUALITY.md, which says when a change is ready to merge",
+    "version": "0.1.0",
+    "author": {
+        "name": "David Lopes"
+    }
+}
