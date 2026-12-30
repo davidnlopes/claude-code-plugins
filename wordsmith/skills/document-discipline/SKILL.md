@@ -9,7 +9,8 @@ Default to leaving documentation as it is. Change a document only when your work
 
 Some documents are stricter:
 
-- **`AGENTS.md`, `CLAUDE.md`, and the files they import:** use `wordsmith:writing-effective-agents-md`.
+- **`AGENTS.md` and `CLAUDE.md`:** use `wordsmith:writing-effective-agents-md`.
+- **A file that `AGENTS.md` or `CLAUDE.md` imports:** it loads into every session, so change it only when the user explicitly asks. Write it with the guidance for its own kind of document, not with `wordsmith:writing-effective-agents-md`.
 - **Rule files:** use `wordsmith:writing-effective-rules`.
 - **A repository's root `README.md`:** use `wordsmith:writing-effective-readme`.
 
