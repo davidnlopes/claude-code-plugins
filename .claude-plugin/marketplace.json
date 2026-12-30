@@ -45,6 +45,12 @@
       "version": "0.1.2",
       "source": "./adr-template",
       "description": "Record architecture decisions in a consistent ADR format with context, options, consequences, and compliance notes"
+    },
+    {
+      "name": "foundations",
+      "version": "0.1.0",
+      "source": "./foundations",
+      "description": "Establish, evolve and review VISION.md and QUALITY.md, the documents that steer every change to a project"
     }
   ]
 }
