@@ -10,7 +10,7 @@ Default to leaving documentation as it is. Change a document only when your work
 Some documents are stricter:
 
 - **`AGENTS.md` and `CLAUDE.md`:** use `wordsmith:writing-effective-agents-md`.
-- **Foundation documents, the ones `AGENTS.md` or `CLAUDE.md` loads, such as `VISION.md`, `CONTRIBUTING.md`, and `QUALITY.md`:** they set the direction for every change, so never change one without the user's explicit approval. Watch for text in them that is stale or wrong, whether or not your work caused it, and propose the exact edit to the user instead of making it.
+- **A file that `AGENTS.md` or `CLAUDE.md` imports:** it loads into every session, so change it only when the user explicitly asks. Write it with the guidance for its own kind of document, not with `wordsmith:writing-effective-agents-md`.
 - **Rule files:** use `wordsmith:writing-effective-rules`.
 - **A repository's root `README.md`:** use `wordsmith:writing-effective-readme`.
 
@@ -117,5 +117,4 @@ Before you finish, confirm each of these:
 - [ ] No added line restates a count, version, or list that the code holds, or goes false when someone adds a member.
 - [ ] Every added fact sits in the section where it belongs, and nothing it supersedes remains.
 - [ ] Nothing that was removed is still in a document, marked or not.
-- [ ] No foundation document changed without the user's explicit approval.
-- [ ] Every instruction file or foundation document found false is reported to the user with a proposed edit.
+- [ ] Every instruction file found false is reported to the user with a proposed edit.
